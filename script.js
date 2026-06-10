@@ -287,9 +287,9 @@ function initNoButton() {
 
 /* ── EMAILJS CONFIG ──────────────────────────────────────────*/
 // EmailJS public key & IDs — fill these in after setup (see README)
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY  = 'Z171j7YQGKflFGAip';
+const EMAILJS_SERVICE_ID  = 'service_mrvzlh9';
+const EMAILJS_TEMPLATE_ID = 'template_oihxw1r';
 const NOTIFY_EMAIL        = 'varunduvva@gmail.com';
 
 function sendEmail(subject, message) {
