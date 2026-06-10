@@ -285,6 +285,24 @@ function initNoButton() {
   });
 }
 
+/* ── EMAILJS CONFIG ──────────────────────────────────────────*/
+// EmailJS public key & IDs — fill these in after setup (see README)
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const NOTIFY_EMAIL        = 'varunduvva@gmail.com';
+
+function sendEmail(subject, message) {
+  if (typeof emailjs === 'undefined') return;
+  if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY') return; // not configured yet
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    to_email: NOTIFY_EMAIL,
+    subject:  subject,
+    message:  message,
+    time:     new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+  }).catch(() => {}); // silent fail — never block the UI
+}
+
 /* ── YES BUTTON ──────────────────────────────────────────────*/
 function initYesButton() {
   const btn = document.getElementById('btn-yes');
@@ -294,8 +312,40 @@ function initYesButton() {
     heartBurst(e.clientX, e.clientY, 24);
     launchConfetti(150);
     shakeScreen();
+    // 💌 Notify Varun immediately
+    sendEmail(
+      '💕 Sweta said YES!!!',
+      `Great news Varun! 🎉\n\nSweta clicked YES to your date proposal!\n\nShe is now planning the date details — you'll get another email once she finishes.\n\nTime: {{time}}`
+    );
     goTo('celebration.html', 1800);
   });
+}
+
+/* ── SEND DATE SUMMARY EMAIL ─────────────────────────────────*/
+function sendSummaryEmail() {
+  const rawDate     = localStorage.getItem('dateDate')     || '—';
+  const rawTime     = localStorage.getItem('dateTime')     || '—';
+  const rawActivity = localStorage.getItem('dateActivity') || '—';
+
+  let displayDate = rawDate;
+  if (rawDate !== '—') {
+    const d = new Date(rawDate + 'T00:00:00');
+    displayDate = d.toLocaleDateString('en-IN', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+  }
+
+  let displayTime = rawTime;
+  if (rawTime !== '—') {
+    const [h, m] = rawTime.split(':').map(Number);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    displayTime = `${h % 12 || 12}:${String(m).padStart(2,'0')} ${ampm}`;
+  }
+
+  sendEmail(
+    '📅 Your date details are ready!',
+    `Hey Varun! Here are the date details Sweta picked:\n\n📅 Date: ${displayDate}\n⏰ Time: ${displayTime}\n❤️ Activity: ${rawActivity}\n\nDon't be late! 😄\n\n— Your proposal website 💕`
+  );
 }
 
 /* ── ACTIVITY SELECTION ──────────────────────────────────────*/

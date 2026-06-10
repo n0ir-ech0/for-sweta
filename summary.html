@@ -47,38 +47,40 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="script.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Load from localStorage
+      if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      }
+
       const rawDate     = localStorage.getItem('dateDate');
       const rawTime     = localStorage.getItem('dateTime');
       const rawActivity = localStorage.getItem('dateActivity');
 
-      // Format date
       let displayDate = '—';
       if (rawDate) {
         const d = new Date(rawDate + 'T00:00:00');
         displayDate = d.toLocaleDateString('en-IN', {
-          weekday: 'long', year: 'numeric',
-          month: 'long',   day: 'numeric'
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
         });
       }
 
-      // Format time
       let displayTime = '—';
       if (rawTime) {
         const [h, m] = rawTime.split(':').map(Number);
         const ampm = h >= 12 ? 'PM' : 'AM';
-        const hr12 = h % 12 || 12;
-        displayTime = `${hr12}:${String(m).padStart(2,'0')} ${ampm}`;
+        displayTime = `${h % 12 || 12}:${String(m).padStart(2,'0')} ${ampm}`;
       }
 
       document.getElementById('summary-date').textContent     = displayDate;
       document.getElementById('summary-time').textContent     = displayTime;
       document.getElementById('summary-activity').textContent = rawActivity || '—';
 
-      // Celebration confetti
+      // 💌 Send date summary email to Varun
+      sendSummaryEmail();
+
       setTimeout(() => {
         launchConfetti(80);
         heartBurst(window.innerWidth / 2, window.innerHeight - 80, 12);
