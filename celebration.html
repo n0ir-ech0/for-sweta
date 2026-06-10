@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAYYYY ❤️🎉</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="page">
+    <div class="card">
+
+      <div class="photos-row">
+        <div class="photo-wrap">
+          <img src="sweta.jpg" alt="Sweta" class="sweta-photo" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=sweta&backgroundColor=ffb3d1'">
+          <div class="photo-ring"></div>
+        </div>
+        <div class="teddy-wrap" data-size="90"></div>
+      </div>
+
+      <h1 class="celebrate-title">YAYYYYY ❤️🎉</h1>
+
+      <p class="subtitle" style="font-size:1.1rem; margin:16px 0 28px;">
+        You just made <strong>Varun</strong> the happiest person today ❤️<br>
+        Now let's plan something amazing together! 🌸
+      </p>
+
+      <button class="btn-primary" onclick="goTo('date.html')">
+        Let's Plan Our Date ❤️
+      </button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Auto-launch celebration effects on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        launchConfetti(180);
+        shakeScreen();
+        heartBurst(window.innerWidth / 2, window.innerHeight / 2, 20);
+      }, 300);
+    });
+  </script>
+</body>
+</html>

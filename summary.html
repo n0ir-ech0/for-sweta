@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Date ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="page">
+    <div class="card">
+
+      <div class="photos-row">
+        <div class="photo-wrap">
+          <img src="sweta.jpg" alt="Sweta" class="sweta-photo" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=sweta&backgroundColor=ffb3d1'">
+          <div class="photo-ring"></div>
+        </div>
+        <div class="teddy-wrap" data-size="90"></div>
+      </div>
+
+      <h2 class="picker-label" style="margin-bottom: 20px;">Our Date ❤️</h2>
+
+      <div id="summary-items">
+        <div class="summary-item">
+          <span class="icon">📅</span>
+          <span id="summary-date">Loading...</span>
+        </div>
+        <div class="summary-item">
+          <span class="icon">⏰</span>
+          <span id="summary-time">Loading...</span>
+        </div>
+        <div class="summary-item">
+          <span class="icon">❤️</span>
+          <span id="summary-activity">Loading...</span>
+        </div>
+      </div>
+
+      <p class="summary-msg">
+        Can't wait to see you ❤️<br>
+        <span style="font-family: var(--font-body); font-size: 1rem; font-weight: 600;">— Varun 😊</span>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load from localStorage
+      const rawDate     = localStorage.getItem('dateDate');
+      const rawTime     = localStorage.getItem('dateTime');
+      const rawActivity = localStorage.getItem('dateActivity');
+
+      // Format date
+      let displayDate = '—';
+      if (rawDate) {
+        const d = new Date(rawDate + 'T00:00:00');
+        displayDate = d.toLocaleDateString('en-IN', {
+          weekday: 'long', year: 'numeric',
+          month: 'long',   day: 'numeric'
+        });
+      }
+
+      // Format time
+      let displayTime = '—';
+      if (rawTime) {
+        const [h, m] = rawTime.split(':').map(Number);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const hr12 = h % 12 || 12;
+        displayTime = `${hr12}:${String(m).padStart(2,'0')} ${ampm}`;
+      }
+
+      document.getElementById('summary-date').textContent     = displayDate;
+      document.getElementById('summary-time').textContent     = displayTime;
+      document.getElementById('summary-activity').textContent = rawActivity || '—';
+
+      // Celebration confetti
+      setTimeout(() => {
+        launchConfetti(80);
+        heartBurst(window.innerWidth / 2, window.innerHeight - 80, 12);
+      }, 500);
+    });
+  </script>
+</body>
+</html>

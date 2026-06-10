@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick a Time ⏰</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏰</text></svg>">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="page">
+    <div class="card">
+
+      <div class="photos-row">
+        <div class="photo-wrap">
+          <img src="sweta.jpg" alt="Sweta" class="sweta-photo" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=sweta&backgroundColor=ffb3d1'">
+          <div class="photo-ring"></div>
+        </div>
+        <div class="teddy-wrap" data-size="90"></div>
+      </div>
+
+      <p class="picker-label">Pick a Time ⏰</p>
+
+      <input type="time" class="time-input" id="time-picker">
+
+      <button class="btn-primary" onclick="saveTime()">Next ➜</button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const picker = document.getElementById('time-picker');
+      const saved  = localStorage.getItem('dateTime');
+      if (saved) picker.value = saved;
+    });
+
+    function saveTime() {
+      const picker = document.getElementById('time-picker');
+      if (!picker.value) {
+        picker.style.borderColor = '#e8397d';
+        picker.style.boxShadow = '0 0 0 3px rgba(232,57,125,0.3)';
+        picker.focus();
+        return;
+      }
+      localStorage.setItem('dateTime', picker.value);
+      goTo('activity.html');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Surprise For Sweta ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="page">
+    <div class="card">
+
+      <div class="photos-row">
+        <div class="photo-wrap">
+          <img src="sweta.jpg" alt="Sweta" class="sweta-photo" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=sweta&backgroundColor=ffb3d1'">
+          <div class="photo-ring"></div>
+        </div>
+        <div class="teddy-wrap" data-size="90"></div>
+      </div>
+
+      <div class="gap-sm"></div>
+      <div id="typewriter-text"></div>
+      <div class="gap"></div>
+
+      <button class="btn-primary" id="continue-btn" style="opacity:0; pointer-events:none;" onclick="goTo('question.html')">
+        Continue ➜
+      </button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const el  = document.getElementById('typewriter-text');
+      const btn = document.getElementById('continue-btn');
+      const msg = `Every time I see you,\nmy day becomes a little brighter ✨\n\nYou make ordinary moments feel special ❤️\n\nAnd today... I wanted to ask you something 🌸`;
+
+      typewriter(el, msg, 42, () => {
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+        btn.style.transition = 'opacity 0.6s ease';
+      });
+    });
+  </script>
+</body>
+</html>

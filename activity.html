@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Our Date ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="page">
+    <div class="card" style="max-width: 560px;">
+
+      <div class="photos-row">
+        <div class="photo-wrap">
+          <img src="sweta.jpg" alt="Sweta" class="sweta-photo" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=sweta&backgroundColor=ffb3d1'">
+          <div class="photo-ring"></div>
+        </div>
+        <div class="teddy-wrap" data-size="90"></div>
+      </div>
+
+      <p class="picker-label">Choose Our Date ❤️</p>
+
+      <div class="activity-grid">
+        <div class="activity-item" data-value="Coffee ☕">
+          <span class="emoji">☕</span> Coffee
+        </div>
+        <div class="activity-item" data-value="Movie 🎬">
+          <span class="emoji">🎬</span> Movie
+        </div>
+        <div class="activity-item" data-value="Ice Cream 🍨">
+          <span class="emoji">🍨</span> Ice Cream
+        </div>
+        <div class="activity-item" data-value="Dinner 🍝">
+          <span class="emoji">🍝</span> Dinner
+        </div>
+        <div class="activity-item" data-value="Walk In The Park 🌳">
+          <span class="emoji">🌳</span> Park Walk
+        </div>
+        <div class="activity-item" data-value="Shopping 🛍️">
+          <span class="emoji">🛍️</span> Shopping
+        </div>
+        <div class="activity-item" data-value="Surprise Me 🤫">
+          <span class="emoji">🤫</span> Surprise Me
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="saveActivity()">Finish ❤️</button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function saveActivity() {
+      const selected = localStorage.getItem('dateActivity');
+      if (!selected) {
+        const items = document.querySelectorAll('.activity-item');
+        items.forEach(i => {
+          i.style.animation = 'none';
+          void i.offsetWidth;
+          i.style.animation = 'cardFloat 0.4s ease';
+        });
+        return;
+      }
+      goTo('summary.html');
+    }
+  </script>
+</body>
+</html>
